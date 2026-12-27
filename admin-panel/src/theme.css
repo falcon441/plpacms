@@ -1,0 +1,33 @@
+@import "@fontsource-variable/geist";
+
+/* The staff panel has its own compact, black-and-white look. The public sites keep theirs. */
+:root {
+  --font-sans: "Geist Variable", "Segoe UI", system-ui, sans-serif;
+  --color-foreground: #18181b;
+  --color-muted: #f4f4f5;
+  --color-muted-foreground: #71717a;
+  --color-surface: #fafafa;
+  --color-border: #ececee;
+  --color-card-border: #e8e8ea;
+  --color-input: #e4e4e7;
+  --color-ring: #a1a1aa;
+  --color-primary: #18181b;
+  --color-primary-hover: #3f3f46;
+  --color-accent: #f4f4f5;
+  --color-sidebar: #ffffff;
+  --color-sidebar-border: #ececee;
+  --color-sidebar-hover: #f4f4f5;
+  --color-sidebar-active: #f4f4f5;
+  --radius-sm: 9px;
+  --radius-md: 12px;
+  --text-sm: 13px;
+  --text-base: 14px;
+  --control-h: 36px;
+  --control-y: 6px;
+}
+body { font-family: var(--font-sans); font-size: 14px; background: var(--color-surface); }
+h1 { font-size: 30px; }
+h2 { font-size: 20px; letter-spacing: -0.01em; }
+h3 { font-size: 14px; }
+th[scope="col"] { text-transform: uppercase; font-size: 11px; letter-spacing: 0.03em; }
+td { font-size: 13px; vertical-align: middle !important; }

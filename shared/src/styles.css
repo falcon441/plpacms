@@ -1,0 +1,76 @@
+@import "tailwindcss";
+@import "@fontsource/source-sans-3/latin-400.css";
+@import "@fontsource/source-sans-3/latin-600.css";
+@import "@fontsource/source-sans-3/latin-700.css";
+@source "./";
+
+/* Design tokens. shadcn/ui names, so any shadcn component picks up this look. */
+@theme {
+  --font-sans: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+
+  --color-background: #ffffff;
+  --color-foreground: #22272a;
+  --color-card: #ffffff;
+  --color-card-border: #dcdfdf;
+  --color-popover: #ffffff;
+  --color-popover-foreground: #22272a;
+  --color-accent: #f2f4f4;
+  --color-accent-foreground: #22272a;
+  --color-muted: #f2f4f4;
+  --color-muted-foreground: #565e62;
+  --color-surface: #eceeed;
+  --color-border: #cfd4d5;
+  --color-input: #7d8689;
+  --color-ring: #d58a2b;
+  --color-primary: #1c4b5c;
+  --color-primary-hover: #143a48;
+  --color-primary-foreground: #ffffff;
+  --color-destructive: #96421a;
+  --color-success: #3d6330;
+  --color-stone: #8b7f70;
+  --color-sidebar: #f3f5f4;
+  --color-sidebar-border: #dfe3e2;
+  --color-sidebar-hover: #e6eae9;
+  --color-sidebar-active: #dbe2e0;
+  --color-footer-muted: #c9cfd1;
+
+  --radius-sm: 5px;
+  --radius-md: 6px;
+
+  --text-sm: 15px;
+  --text-sm--line-height: 1.5;
+  --text-base: 17px;
+  --text-base--line-height: 1.5;
+
+  --breakpoint-sm: 480px;
+  --breakpoint-md: 701px;
+  --breakpoint-tbl: 901px;
+  --breakpoint-lg: 1001px;
+}
+
+@layer base {
+  * { min-width: 0; border-color: var(--color-border); }
+  body {
+    background: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.5;
+    overflow-x: clip;
+  }
+  h1 { font-size: clamp(33px, 4.4vw, 52px); line-height: 1.1; font-weight: 600; letter-spacing: -0.012em; }
+  h2 { font-size: 27px; line-height: 1.25; font-weight: 600; }
+  h3 { font-size: 19px; line-height: 1.35; font-weight: 600; }
+  button, summary, select, label:has(input[type="checkbox"], input[type="radio"], input[type="file"]) { cursor: pointer; }
+  :disabled { cursor: not-allowed; }
+  :focus-visible { outline: 3px solid var(--color-ring); outline-offset: 2px; }
+}
+
+/* Page gutters. edge-* lines a full-bleed column up with .shell */
+@utility shell { width: 100%; max-width: 1440px; margin-inline: auto; padding-inline: 16px; @variant md { padding-inline: 24px; } }
+@utility edge-l { padding-left: 16px; @variant md { padding-left: max(24px, calc((100vw - 1440px) / 2 + 24px)); } }
+@utility edge-r { padding-right: 16px; @variant md { padding-right: max(24px, calc((100vw - 1440px) / 2 + 24px)); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

@@ -1,0 +1,16 @@
+import { fileURLToPath, URL } from "node:url";
+import tailwindcss from "@tailwindcss/vite";
+import react from "@vitejs/plugin-react";
+import { defineConfig } from "vite";
+
+const at = (p: string) => fileURLToPath(new URL(p, import.meta.url));
+
+export default defineConfig({
+  plugins: [react(), tailwindcss()],
+  resolve: { alias: { "@shared": at("../shared/src"), "@": at("./src") } },
+  server: {
+    port: 5173,
+    strictPort: true,
+    fs: { allow: [".."] },
+  },
+});
