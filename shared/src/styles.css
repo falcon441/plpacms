@@ -21,13 +21,13 @@
   --color-surface: #eceeed;
   --color-border: #cfd4d5;
   --color-input: #7d8689;
-  --color-ring: #d58a2b;
-  --color-primary: #1c4b5c;
-  --color-primary-hover: #143a48;
+  --color-ring: #0f5132;
+  --color-primary: #0f5132;
+  --color-primary-hover: #0b3d26;
   --color-primary-foreground: #ffffff;
   --color-destructive: #96421a;
   --color-success: #3d6330;
-  --color-stone: #8b7f70;
+  --color-stone: #c9a24b; /* the gold of the emblem, for lines only */
   --color-sidebar: #f3f5f4;
   --color-sidebar-border: #dfe3e2;
   --color-sidebar-hover: #e6eae9;

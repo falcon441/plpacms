@@ -30,7 +30,7 @@ export const Brand = ({ sub, href = WEBSITE_URL + "/" }: { sub?: string; href?: 
 };
 
 export const HeaderBar = ({ children }: { children: ReactNode }) => (
-  <header className="border-b border-border bg-background">
+  <header className="border-b-[3px] border-stone bg-background">
     <div className="shell flex min-h-[76px] flex-wrap items-center justify-between gap-x-7 gap-y-1.5 py-2.5">{children}</div>
   </header>
 );
@@ -55,7 +55,7 @@ const footLink = "flex min-h-[28px] items-center text-muted-foreground transitio
 export function SiteFooter() {
   const h = "mb-2 text-base font-semibold";
   return (
-    <footer className="relative mt-auto overflow-hidden border-t border-border bg-background">
+    <footer className="relative mt-auto overflow-hidden border-t-[3px] border-stone bg-background">
       <div className="shell relative grid grid-cols-2 gap-x-8 gap-y-4 py-5 lg:content-center lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)_240px]">
         <div className="col-span-2 grid content-start justify-items-start gap-2.5 lg:col-span-1">
           <div className="flex items-center gap-3"><Logo className="size-13" /><strong className="text-[22px] leading-tight">Pakistan Land Port Authority</strong></div>
