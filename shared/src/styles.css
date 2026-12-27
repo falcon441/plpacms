@@ -14,14 +14,15 @@
   --color-card-border: #dcdfdf;
   --color-popover: #ffffff;
   --color-popover-foreground: #22272a;
-  --color-accent: #f2f4f4;
+  --color-accent: #edf3ee;
   --color-accent-foreground: #22272a;
-  --color-muted: #f2f4f4;
+  --color-muted: #f0f5f1;
   --color-muted-foreground: #565e62;
-  --color-surface: #eceeed;
+  --color-surface: #eaf1ec;
   --color-border: #cfd4d5;
   --color-input: #7d8689;
   --color-ring: #0f5132;
+  --color-heading: #0f5132;
   --color-primary: #0f5132;
   --color-primary-hover: #0b3d26;
   --color-primary-foreground: #ffffff;
@@ -60,6 +61,7 @@
   }
   h1 { font-size: clamp(33px, 4.4vw, 52px); line-height: 1.1; font-weight: 600; letter-spacing: -0.012em; }
   h2 { font-size: 27px; line-height: 1.25; font-weight: 600; }
+  h1, h2 { color: var(--color-heading); }
   h3 { font-size: 19px; line-height: 1.35; font-weight: 600; }
   button, summary, select, label:has(input[type="checkbox"], input[type="radio"], input[type="file"]) { cursor: pointer; }
   :disabled { cursor: not-allowed; }

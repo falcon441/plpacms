@@ -31,7 +31,7 @@ function FindTickets() {
   const { phone, problem, type, submit } = usePhoneLookup();
 
   return (
-    <form onSubmit={submit} noValidate className="grid items-center gap-4 rounded-md border border-border bg-background px-4 py-6 shadow-[0_10px_28px_#22272a1f] md:grid-cols-2 md:gap-10 md:px-[26px]">
+    <form onSubmit={submit} noValidate className="grid items-center gap-4 rounded-md border border-t-4 border-border border-t-stone bg-background px-4 py-6 shadow-[0_10px_28px_#22272a1f] md:grid-cols-2 md:gap-10 md:px-[26px]">
       <div>
         <h2 className="text-[24px]">Already filed a complaint?</h2>
         <p className="mt-1 text-muted-foreground">Type your phone number to see how your complaint is going.</p>

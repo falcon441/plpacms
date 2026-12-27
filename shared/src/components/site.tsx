@@ -36,7 +36,7 @@ export const HeaderBar = ({ children }: { children: ReactNode }) => (
 );
 
 export function SiteHeader() {
-  const link = "flex min-h-11 items-center";
+  const link = "flex min-h-11 items-center transition-colors hover:text-primary";
   return (
     <HeaderBar>
       <Brand />
@@ -50,15 +50,15 @@ export function SiteHeader() {
   );
 }
 
-const footLink = "flex min-h-[28px] items-center text-muted-foreground transition-colors hover:text-foreground";
+const footLink = "flex min-h-[28px] items-center text-muted-foreground transition-colors hover:text-primary";
 
 export function SiteFooter() {
-  const h = "mb-2 text-base font-semibold";
+  const h = "mb-2 text-base font-semibold text-primary";
   return (
     <footer className="relative mt-auto overflow-hidden border-t-[3px] border-stone bg-background">
       <div className="shell relative grid grid-cols-2 gap-x-8 gap-y-4 py-5 lg:content-center lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)_240px]">
         <div className="col-span-2 grid content-start justify-items-start gap-2.5 lg:col-span-1">
-          <div className="flex items-center gap-3"><Logo className="size-13" /><strong className="text-[22px] leading-tight">Pakistan Land Port Authority</strong></div>
+          <div className="flex items-center gap-3"><Logo className="size-13" /><strong className="text-[22px] leading-tight text-primary">Pakistan Land Port Authority</strong></div>
           <p className="max-w-[34em] text-[15px] text-muted-foreground">Facilitating trade and transit. File and follow your complaints about services at Pakistan’s border crossings.</p>
           <p className="text-[15px] text-muted-foreground">Email: add address<br />Helpline: add number</p>
         </div>
@@ -67,11 +67,11 @@ export function SiteFooter() {
         {/* A faint emblem, level with the columns. */}
         <Logo className="pointer-events-none hidden size-[220px] -my-4 self-center justify-self-end opacity-[0.11] grayscale lg:block" />
       </div>
-      <div className="relative border-t border-border">
+      <div className="relative bg-primary text-primary-foreground">
         <div className="shell flex flex-wrap items-center justify-between gap-4 py-3">
-          <p className="text-[15px] text-muted-foreground">Copyright {new Date().getFullYear()} © Pakistan Land Port Authority. All rights reserved.</p>
+          <p className="text-[15px] text-white/85">Copyright {new Date().getFullYear()} © Pakistan Land Port Authority. All rights reserved.</p>
           <ul aria-label="Agencies" className="flex flex-wrap gap-2">
-            {["FIA", "Customs", "ANF", "NLC"].map((a) => <li key={a} className="rounded-sm border border-border bg-background px-2.5 py-1 text-xs font-bold text-muted-foreground">{a}</li>)}
+            {["FIA", "Customs", "ANF", "NLC"].map((a) => <li key={a} className="rounded-sm border border-stone px-2.5 py-1 text-xs font-bold">{a}</li>)}
           </ul>
         </div>
       </div>
@@ -81,7 +81,7 @@ export function SiteFooter() {
 
 export function SlimFooter({ wide }: { wide?: boolean }) {
   return (
-    <footer className="mt-auto border-t border-border bg-background text-sm text-muted-foreground">
+    <footer className="mt-auto border-t-[3px] border-stone bg-background text-sm text-muted-foreground">
       <div className={cn("shell flex flex-wrap items-center justify-between gap-x-8 gap-y-1.5 py-3.5", wide && "max-w-[1400px] lg:w-[88%]")}>
         <strong className="flex items-center gap-2.5 text-foreground"><Logo className="size-8" />Pakistan Land Port Authority</strong>
         <nav aria-label="Footer" className="flex gap-x-[26px]"><a className={footLink} href={links.how}>How it works</a><a className={footLink} href={links.help}>Help</a></nav>
@@ -105,7 +105,7 @@ export function LoginLayout({ photo, note = "For staff of the Authority and the 
       <div className="relative hidden p-3 pl-0 lg:block">
         <div className="relative h-full overflow-hidden rounded-2xl">
           <img {...photos[photo]} className="absolute inset-0 size-full object-cover" />
-          <div className="absolute inset-x-0 bottom-0 grid gap-2 bg-linear-to-t from-black/85 via-black/55 to-transparent p-10 pt-28 text-white">
+          <div className="absolute inset-x-0 bottom-0 grid gap-2 bg-linear-to-t from-primary/95 via-primary/70 to-transparent p-10 pt-28 text-white">
             <p className="text-[30px] leading-tight font-bold">Facilitating trade and transit</p>
             <p className="max-w-[30em] text-white/85">{note}</p>
           </div>

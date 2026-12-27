@@ -47,7 +47,7 @@ export function Steps({ items, className, wide }: { items: { label: ReactNode; b
     <ol className={cn("grid", className)}>
       {items.map((s, i) => (
         <li key={i} className={cn("grid gap-x-7 gap-y-0.5 border-b border-inherit py-[13px]", wide ? "md:grid-cols-[130px_minmax(0,1fr)]" : "md:grid-cols-[170px_minmax(0,1fr)]")}>
-          <b>{s.label}</b><div>{s.body}</div>
+          <b className="text-primary">{s.label}</b><div>{s.body}</div>
         </li>
       ))}
     </ol>

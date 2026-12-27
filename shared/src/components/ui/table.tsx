@@ -3,7 +3,7 @@ import { cn } from "@shared/lib/utils";
 
 export const Table = ({ className, ...p }: ComponentProps<"table">) => <table className={cn("w-full border-separate border-spacing-0", className)} {...p} />;
 export const TableHead = ({ className, ...p }: ComponentProps<"th">) => (
-  <th scope="col" className={cn("border-b border-input py-[9px] pr-4 text-left align-bottom text-sm font-normal text-muted-foreground last:pr-0", className)} {...p} />
+  <th scope="col" className={cn("border-b-2 border-stone py-[9px] pr-4 text-left align-bottom text-sm font-normal text-muted-foreground last:pr-0", className)} {...p} />
 );
 export const TableCell = ({ className, ...p }: ComponentProps<"td">) => <td className={cn("border-b border-border py-[13px] pr-4 align-top last:pr-0", className)} {...p} />;
 
