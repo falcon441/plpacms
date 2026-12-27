@@ -4,7 +4,7 @@ import { Button } from "@shared/components/ui/button";
 import { cn } from "@shared/lib/utils";
 
 export const controlClass =
-  "w-full min-h-[var(--control-h,46px)] rounded-sm border border-input bg-background px-3 py-[var(--control-y,9px)] text-base placeholder:text-muted-foreground aria-invalid:border-destructive";
+  "w-full min-h-[var(--control-h,46px)] rounded-sm border border-input bg-background px-3 py-[var(--control-y,9px)] text-base placeholder:text-muted-foreground focus-visible:outline-none aria-invalid:border-destructive";
 
 /** A password box gets an eye button to show or hide what was typed. */
 export function Input({ className, type, ...props }: ComponentProps<"input">) {
