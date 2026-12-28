@@ -1,45 +1,48 @@
-"""Reads the two CNIC PDFs and compares them with what was typed. It cannot tell whether a card is genuine."""
+"""Reads the two CNIC photos and compares them with what was typed. It cannot tell whether a card is genuine."""
+import io
 import logging
 import re
 from difflib import SequenceMatcher
 
-import pypdfium2 as pdfium
 import pytesseract
 from django.conf import settings
+from PIL import Image, ImageOps
 
 MAX_BYTES = 2 * 1024 * 1024
-MAX_PAGES = 2
+MAX_PIXELS = 40_000_000  # More than any phone camera needs; a small file can claim a huge picture.
+TYPES = {"JPEG": "jpg", "PNG": "png"}
 log = logging.getLogger(__name__)
 
 
-def is_pdf(data):
-    if not data.startswith(b"%PDF-"):
-        return False
+def image_type(data):
+    """"jpg" or "png" for a whole, readable photo, otherwise None."""
     try:
-        document = pdfium.PdfDocument(data)
-        try:
-            return 1 <= len(document) <= MAX_PAGES
-        finally:
-            document.close()
-    except pdfium.PdfiumError:
-        return False
+        with Image.open(io.BytesIO(data), formats=list(TYPES)) as image:
+            if image.width * image.height > MAX_PIXELS:
+                return None
+            kind = TYPES[image.format]
+            image.load()  # Fails on a cut-off or broken file.
+        return kind
+    except Exception:
+        return None
 
 
 def read_text(data):
-    """Text on the first page, or "" when it cannot be read (the account then waits for a person to look)."""
+    """Text in the photo, or "" when it cannot be read (the account then waits for a person to look)."""
     if settings.TESSERACT_CMD:
         pytesseract.pytesseract.tesseract_cmd = settings.TESSERACT_CMD
     try:
-        document = pdfium.PdfDocument(data)
-        try:
-            page = document[0]
-            # About 2000 pixels on the long side, whatever size the page claims to be.
-            image = page.render(scale=2000 / max(page.get_size()), grayscale=True).to_pil()
-        finally:
-            document.close()
-        return pytesseract.image_to_string(image, lang="eng", timeout=20)
-    except Exception:  # A missing program, a timeout or a broken page must not stop a registration.
-        log.exception("Could not read a CNIC file")
+        with Image.open(io.BytesIO(data), formats=list(TYPES)) as image:
+            # Phones often store a photo sideways and only note which way is up.
+            upright = ImageOps.exif_transpose(image).convert("L")
+        # Stretching a picture that is already a good size only blurs the letters.
+        longest = max(upright.size)
+        target = min(max(longest, 1000), 2000)
+        if target != longest:
+            upright = upright.resize((round(upright.width * target / longest), round(upright.height * target / longest)))
+        return pytesseract.image_to_string(upright, lang="eng", timeout=20)
+    except Exception:  # A missing program or a timeout must not stop a registration.
+        log.exception("Could not read a CNIC photo")
         return ""
 
 

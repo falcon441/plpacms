@@ -21,15 +21,16 @@ def _name(value, field, label):
     return value
 
 
-def _pdf(upload, side):
+def _photo(upload, side):
     if not upload:
-        raise Problem("Add both files, front and back.", "cnicPhotos")
+        raise Problem("Add both photos, front and back.", "cnicPhotos")
     if upload.size > cnic.MAX_BYTES:
-        raise Problem(f"The {side} file is larger than 2 MB.", "cnicPhotos")
+        raise Problem(f"The {side} photo is larger than 2 MB.", "cnicPhotos")
     data = upload.read()
-    if not cnic.is_pdf(data):
-        raise Problem(f"The {side} file must be a PDF of one or two pages, without a password.", "cnicPhotos")
-    return data
+    kind = cnic.image_type(data)
+    if not kind:
+        raise Problem(f"The {side} file must be a JPG or PNG photo.", "cnicPhotos")
+    return data, kind
 
 
 def register(fields, files, ip):
@@ -55,7 +56,7 @@ def register(fields, files, ip):
         raise Problem("Write the 11 digit mobile number, like 03001234567.", "mobile")
     if not re.fullmatch(r"[0-9]{13}", number):
         raise Problem("A CNIC has 13 digits.", "cnic")
-    sides = {side: _pdf(files.get(name), side) for side, name in (("front", "cnicFront"), ("back", "cnicBack"))}
+    sides = {side: _photo(files.get(name), side) for side, name in (("front", "cnicFront"), ("back", "cnicBack"))}
     if User.objects.filter(email=email).exists():
         raise Problem("This email is already registered. Log in instead.", "email", 409)
     if not captcha.passed(text("captcha"), ip):
@@ -64,7 +65,7 @@ def register(fields, files, ip):
     if User.objects.filter(cnic=number).exists():
         raise Problem("This CNIC is already registered.", "cnic", 409)
 
-    texts = {side: cnic.read_text(data) for side, data in sides.items()}
+    texts = {side: cnic.read_text(data) for side, (data, _) in sides.items()}
     number_matched = cnic.number_in(texts["front"], number)
     name_matched = cnic.name_in(texts["front"], first, last)
 
@@ -81,8 +82,8 @@ def register(fields, files, ip):
                 email, password, first_name=first, last_name=last, mobile=mobile, cnic=number, status=status
             )
             settings.PRIVATE_UPLOADS.mkdir(parents=True, exist_ok=True)
-            for side, data in sides.items():
-                path = settings.PRIVATE_UPLOADS / f"{uuid.uuid4().hex}.pdf"
+            for side, (data, kind) in sides.items():
+                path = settings.PRIVATE_UPLOADS / f"{uuid.uuid4().hex}.{kind}"
                 saved.append(path)
                 path.write_bytes(data)
                 CnicDocument.objects.create(

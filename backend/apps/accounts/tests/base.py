@@ -18,19 +18,19 @@ EMAIL = "ali@example.com"
 CNIC = "3520112345671"
 
 
-def card_pdf(*lines):
-    """A made-up "card" as a scanned PDF. No real person's details are used."""
+def card_photo(*lines, kind="JPEG"):
+    """A made-up "card" as a photo. No real person's details are used."""
     image = Image.new("L", (1000, 630), 255)
     draw = ImageDraw.Draw(image)
     for i, line in enumerate(lines):
         draw.text((60, 60 + i * 90), line, fill=0, font=ImageFont.load_default(size=48))
     out = io.BytesIO()
-    image.save(out, "PDF", resolution=150)
+    image.save(out, kind)
     return out.getvalue()
 
 
-def upload(data, name="card.pdf"):
-    return SimpleUploadedFile(name, data, content_type="application/pdf")
+def upload(data, name="card.jpg"):
+    return SimpleUploadedFile(name, data, content_type="image/jpeg")
 
 
 @override_settings(EMAIL_BACKEND="django.core.mail.backends.locmem.EmailBackend")
@@ -70,8 +70,8 @@ class Base(TestCase):
         data = {
             "firstName": "Ali", "lastName": "Khan", "password": "secret123", "password2": "secret123",
             "mobile": "03001234567", "cnic": CNIC, "captcha": "token",
-            "cnicFront": upload(card_pdf("Name", "Ali Khan", "Identity Number", "35201-1234567-1")),
-            "cnicBack": upload(card_pdf("35201-1234567-1")),
+            "cnicFront": upload(card_photo("Name", "Ali Khan", "Identity Number", "35201-1234567-1")),
+            "cnicBack": upload(card_photo("35201-1234567-1", kind="PNG")),
         }
         data.update(changes)
         data.setdefault("emailToken", None)

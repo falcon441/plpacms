@@ -86,6 +86,21 @@ function TickBox({ onChange }: { onChange: (token: string) => void }) {
 
 const MAX_MB = 5;
 
+/** A phone photo is often larger than the server takes, so it is made smaller here first. */
+async function shrunk(file: File, maxBytes: number): Promise<File> {
+  if (file.size <= maxBytes || !/^image\/(jpeg|png)$/.test(file.type)) return file;
+  try {
+    const photo = await createImageBitmap(file); // Turned the right way up, as the camera noted.
+    const scale = Math.min(1, 2000 / Math.max(photo.width, photo.height));
+    const canvas = Object.assign(document.createElement("canvas"), { width: Math.round(photo.width * scale), height: Math.round(photo.height * scale) });
+    canvas.getContext("2d")!.drawImage(photo, 0, 0, canvas.width, canvas.height);
+    const blob = await new Promise<Blob | null>((done) => canvas.toBlob(done, "image/jpeg", 0.85));
+    return blob ? new File([blob], file.name.replace(/\.\w+$/, "") + ".jpg", { type: "image/jpeg" }) : file;
+  } catch {
+    return file; // Not readable as a picture: the size message below, or the server, says what is wrong.
+  }
+}
+
 /** One photo or document. Checked here for the person's sake, and again on the server. */
 export function FilePicker({ label, accept = "image/*", button = "Choose photo", none = "No photo yet", maxMb = MAX_MB, onPick, error }: {
   label: string; accept?: string; button?: string; none?: string; maxMb?: number; error?: string; onPick: (file: File | null) => void;
@@ -98,8 +113,10 @@ export function FilePicker({ label, accept = "image/*", button = "Choose photo",
         <label className="flex min-h-[46px] items-center gap-3 overflow-hidden rounded-sm border border-input bg-background pr-3 has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring">
           <input
             {...a} type="file" accept={accept} className="sr-only"
-            onChange={(e) => {
-              const f = e.target.files?.[0] ?? null;
+            onChange={async (e) => {
+              const picked = e.target.files?.[0];
+              onPick(null); // Nothing is chosen until the new file is ready.
+              const f = picked ? await shrunk(picked, maxMb * 1024 * 1024) : null;
               const bad = f && f.size > maxMb * 1024 * 1024 ? `Choose a file under ${maxMb} MB.` : "";
               setProblem(bad);
               setName(f && !bad ? f.name : "");

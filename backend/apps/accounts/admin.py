@@ -8,6 +8,9 @@ from django.utils.html import format_html
 from .models import CnicDocument, User
 
 
+CONTENT_TYPES = {".jpg": "image/jpeg", ".png": "image/png", ".pdf": "application/pdf"}
+
+
 def cnic_file(request, pk):
     """Only staff with the right to see CNIC documents. The path comes from the database, never from the address."""
     if not request.user.has_perm("accounts.view_cnicdocument"):
@@ -16,7 +19,7 @@ def cnic_file(request, pk):
     path = document and settings.PRIVATE_UPLOADS / document.file_name
     if not path or not path.is_file():
         raise Http404
-    return FileResponse(path.open("rb"), content_type="application/pdf")
+    return FileResponse(path.open("rb"), content_type=CONTENT_TYPES.get(path.suffix, "application/octet-stream"))
 
 
 class CnicInline(admin.TabularInline):
@@ -28,7 +31,7 @@ class CnicInline(admin.TabularInline):
 
     @admin.display(description="File")
     def open_file(self, document):
-        return format_html('<a href="{}" target="_blank">Open PDF</a>', reverse("cnic-file", args=[document.pk]))
+        return format_html('<a href="{}" target="_blank">Open photo</a>', reverse("cnic-file", args=[document.pk]))
 
     def has_add_permission(self, request, obj=None):
         return False

@@ -20,7 +20,7 @@ The screens use this backend for registration when `user-portal/.env.local` has 
 | --- | --- |
 | `POST /api/register/send-code` | Emails a 6 digit code |
 | `POST /api/register/verify-code` | Returns a token for that email |
-| `POST /api/register` | Multipart form with both CNIC PDFs |
+| `POST /api/register` | Multipart form with both CNIC photos (JPG or PNG) |
 
 Accounts waiting for review: create a staff login with `manage.py createsuperuser`, then open http://localhost:8000/admin.
 CNIC files are kept in `private_uploads/` and open only from the admin.

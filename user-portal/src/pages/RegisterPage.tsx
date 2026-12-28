@@ -30,7 +30,7 @@ export function RegisterPage() {
     void run(async () => {
       if (!emailToken) throw new ApiError("Send the code to your email, then type it here and press Verify.", 400, "email");
       if (f.password !== f.password2) throw new ApiError("The two passwords are not the same.", 400, "password2");
-      if (!front || !back) throw new ApiError("Add both PDF files, front and back.", 400, "cnicPhotos");
+      if (!front || !back) throw new ApiError("Add both photos, front and back.", 400, "cnicPhotos");
       const values = { firstName, lastName: f.lastName!, password: f.password!, password2: f.password2!, mobile, cnic, emailToken, captcha };
       if (!REAL_REGISTRATION) {
         // Sample data only needs the file names.
@@ -71,7 +71,7 @@ export function RegisterPage() {
           <Field label="CNIC number" error={of("cnic")}>{(a) => <Input {...a} inputMode="numeric" required placeholder="13 digits, without dashes" value={cnic} onChange={(e) => setCnic(cnicDigits(e.target.value))} />}</Field>
         </TwoColumns>
         <div className="grid gap-2">
-          <TwoColumns><FilePicker label="CNIC front (PDF, up to 2 MB)" accept="application/pdf" button="Choose PDF" none="No file yet" maxMb={2} onPick={setFront} /><FilePicker label="CNIC back (PDF, up to 2 MB)" accept="application/pdf" button="Choose PDF" none="No file yet" maxMb={2} onPick={setBack} /></TwoColumns>
+          <TwoColumns><FilePicker label="CNIC front photo (JPG or PNG)" accept="image/jpeg,image/png" maxMb={2} onPick={setFront} /><FilePicker label="CNIC back photo (JPG or PNG)" accept="image/jpeg,image/png" maxMb={2} onPick={setBack} /></TwoColumns>
           <FormError>{of("cnicPhotos")}</FormError>
         </div>
         <div><Captcha key={tries} onChange={setCaptcha} /><FormError>{of("captcha")}</FormError></div>

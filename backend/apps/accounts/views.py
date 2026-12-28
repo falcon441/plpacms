@@ -62,7 +62,7 @@ class Register(Open):
 
     def post(self, request):
         if int(request.META.get("CONTENT_LENGTH") or 0) > MAX_REQUEST:
-            raise Problem("Each file must be 2 MB or smaller.", "cnicPhotos", 413)
+            raise Problem("Each photo must be 2 MB or smaller.", "cnicPhotos", 413)
         user = registration.register(request.data, request.FILES, client_ip(request))
         return Response({
             "firstName": user.first_name, "lastName": user.last_name, "email": user.email, "mobile": user.mobile,

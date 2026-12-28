@@ -3,7 +3,6 @@ djangorestframework
 psycopg[binary]
 django-cors-headers
 python-dotenv
-pypdfium2
 pytesseract
 Pillow
 gunicorn
