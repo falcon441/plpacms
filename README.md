@@ -31,8 +31,8 @@ Other commands: `npm run build` (makes a `dist` folder in each app) and `npm run
 
 | Panel | Email |
 | --- | --- |
-| Agency (FIA, Sost) | kamran@example.gov.pk |
-| Agency (Customs, Torkham) | sana@example.gov.pk |
+| Agency officer (Sost) | kamran@example.gov.pk |
+| Agency officer (Torkham) | sana@example.gov.pk |
 | Managing Director | md@example.gov.pk |
 | Deputies | ayesha@example.gov.pk, tariq@example.gov.pk |
 | Super admin | admin@example.gov.pk |
@@ -42,7 +42,7 @@ Changes last until the browser tab is closed. The portal and the admin panel do 
 ## Before it goes live
 
 - **Backend.** Every request goes through `shared/src/lib/api.ts`. `shared/src/sample/index.ts` lists each request and the answer the screens expect. Set `VITE_API_URL` (see `.env.example` in each app) and the sample data is no longer used.
-- **Security belongs in the backend.** Passwords, email codes, NADRA checks, CNIC photos and who can see which complaint must all be checked there. The checks in these screens are only for convenience.
+- **Security belongs in the backend.** Passwords, email codes, identity checks, CNIC photos and who can see which complaint must all be checked there. The checks in these screens are only for convenience.
 - **Captcha.** `Captcha` in `shared/src/components/form.tsx` is a plain tick box. Replace it with a real service.
 - **Hosting.** These are single-page apps, so the server must send every unknown address to `index.html`.
 - **Footer.** Add the ministry name, address, helpline, email and hours in `shared/src/components/site.tsx`.
