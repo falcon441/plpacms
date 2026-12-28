@@ -72,10 +72,11 @@ export function RegisterPage() {
         </TwoColumns>
         <div className="grid gap-2">
           <TwoColumns><FilePicker label="CNIC front (PDF, up to 2 MB)" accept="application/pdf" button="Choose PDF" none="No file yet" maxMb={2} onPick={setFront} /><FilePicker label="CNIC back (PDF, up to 2 MB)" accept="application/pdf" button="Choose PDF" none="No file yet" maxMb={2} onPick={setBack} /></TwoColumns>
-          <FormError>{!(front && back) && of("cnicPhotos")}</FormError>
+          <FormError>{of("cnicPhotos")}</FormError>
         </div>
         <div><Captcha key={tries} onChange={setCaptcha} /><FormError>{of("captcha")}</FormError></div>
-        {error && !error.field && <FormError>{error.message}</FormError>}
+        {/* Also here: the box it belongs to may be far up the page. */}
+        {error && <FormError>{error.message}</FormError>}
         <Button type="submit" size="lg" disabled={busy}>{busy ? "Checking…" : "Register"}</Button>
       </form>
     </FlowLayout>
