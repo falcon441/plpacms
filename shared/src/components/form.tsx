@@ -106,8 +106,8 @@ export function FilePicker({ label, accept = "image/*", button = "Choose photo",
               onPick(bad ? null : f);
             }}
           />
-          <span aria-hidden className="flex self-stretch items-center whitespace-nowrap border-r border-input bg-muted px-3.5 font-semibold">{button}</span>
-          <span className={cn("truncate text-sm", name ? "text-foreground" : "text-muted-foreground")}>{name || none}</span>
+          <span aria-hidden className="flex shrink-0 self-stretch items-center whitespace-nowrap border-r border-input bg-muted px-3.5 font-semibold">{button}</span>
+          <span className={cn("min-w-0 truncate text-sm", name ? "text-foreground" : "text-muted-foreground")}>{name || none}</span>
         </label>
       )}
     </Field>
