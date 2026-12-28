@@ -9,7 +9,8 @@ export VITE_WEBSITE_URL="https://$IP:8090" VITE_PORTAL_URL="https://$IP:8091" VI
 # Git Bash on Windows would turn "/api" into "C:/Program Files/Git/api". This stops that.
 export MSYS2_ENV_CONV_EXCL="VITE_REGISTER_API_URL"
 export VITE_REGISTER_API_URL="/api"
-export VITE_TURNSTILE_SITE_KEY="${VITE_TURNSTILE_SITE_KEY:-1x00000000000000000000AA}"
+# Public key of the "PLPA new app" widget. Its secret half is set on the server with set-captcha-secret.sh.
+export VITE_TURNSTILE_SITE_KEY="${VITE_TURNSTILE_SITE_KEY:-0x4AAAAAAHFdsn8Flp2vggQs}"
 npm run build
 grep -q '`/api`\|"/api"' user-portal/dist/assets/*.js || { echo "The portal build does not have the API address /api. Nothing was uploaded."; exit 1; }
 ! grep -q "Program Files" user-portal/dist/assets/*.js || { echo "A Windows path got into the build. Nothing was uploaded."; exit 1; }

@@ -84,6 +84,7 @@ chmod 755 "$APP"
 chown root:"$NAME" .env && chmod 640 .env
 chown -R "$NAME":"$NAME" private_uploads && chmod 700 private_uploads
 
+cp "$SRC/deploy/set-captcha-secret.sh" "$APP/set-captcha-secret.sh"
 cp "$SRC/deploy/api.service" /etc/systemd/system/plpa-newcms.service
 systemctl daemon-reload
 systemctl enable -q plpa-newcms
