@@ -5,7 +5,7 @@ import { Button } from "@shared/components/ui/button";
 import { Input } from "@shared/components/ui/input";
 import { api, ApiError, useAction } from "@shared/lib/api";
 import type { User } from "@shared/lib/types";
-import { formatCnic } from "@shared/lib/utils";
+import { cnicDigits, mobileDigits } from "@shared/lib/utils";
 import { EmailCheck } from "@/components/EmailCheck";
 import { FlowLayout } from "@/layouts/FlowLayout";
 import { useSession } from "@/lib/session";
@@ -15,6 +15,7 @@ export function RegisterPage() {
   const { setUser } = useSession();
   const [firstName, setFirstName] = useState("");
   const [cnic, setCnic] = useState("");
+  const [mobile, setMobile] = useState("");
   const [emailToken, setEmailToken] = useState("");
   const [captcha, setCaptcha] = useState("");
   const [front, setFront] = useState<File | null>(null);
@@ -30,7 +31,7 @@ export function RegisterPage() {
       if (f.password !== f.password2) throw new ApiError("The two passwords are not the same.", 400, "password2");
       if (!front || !back) throw new ApiError("Add both photos, front and back.", 400, "cnicPhotos");
       // The backend should take the two photos as a multipart upload. Sample data only needs their names.
-      const user = await api<User>("/register", { firstName, lastName: f.lastName, password: f.password, mobile: f.mobile, cnic, emailToken, captcha, cnicFront: front.name, cnicBack: back.name });
+      const user = await api<User>("/register", { firstName, lastName: f.lastName, password: f.password, mobile, cnic, emailToken, captcha, cnicFront: front.name, cnicBack: back.name });
       navigate("/complaints/new", { replace: true, state: { justRegistered: true } });
       setUser(user);
     });
@@ -50,8 +51,8 @@ export function RegisterPage() {
           <Field label="Password again" error={of("password2")}>{(a) => <Input {...a} name="password2" type="password" required autoComplete="new-password" />}</Field>
         </TwoColumns>
         <TwoColumns>
-          <Field label="Mobile number" error={of("mobile")}>{(a) => <Input {...a} name="mobile" type="tel" required autoComplete="tel" placeholder="0300 0000000" />}</Field>
-          <Field label="CNIC number" error={of("cnic")}>{(a) => <Input {...a} inputMode="numeric" required placeholder="00000-0000000-0" value={cnic} onChange={(e) => setCnic(formatCnic(e.target.value))} />}</Field>
+          <Field label="Mobile number" error={of("mobile")}>{(a) => <Input {...a} name="mobile" type="tel" inputMode="numeric" required autoComplete="tel" placeholder="03001234567" value={mobile} onChange={(e) => setMobile(mobileDigits(e.target.value))} />}</Field>
+          <Field label="CNIC number" error={of("cnic")}>{(a) => <Input {...a} inputMode="numeric" required placeholder="13 digits, without dashes" value={cnic} onChange={(e) => setCnic(cnicDigits(e.target.value))} />}</Field>
         </TwoColumns>
         <div className="grid gap-2">
           <TwoColumns><FilePicker label="CNIC front photo" onPick={setFront} /><FilePicker label="CNIC back photo" onPick={setBack} /></TwoColumns>

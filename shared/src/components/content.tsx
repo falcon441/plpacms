@@ -115,9 +115,9 @@ export function SendBox({ label, button, onSend }: { label: string; button: stri
   );
 }
 
-export const complaintFacts = (c: { type: string; crossing: string; agency: string; happenedOn: string; filedAt: string; gdNumber: string | null; file: string | null }): [string, ReactNode][] => [
+export const complaintFacts = (c: { type: string; crossing: string; agency: string; happenedOn: string; filedAt: string; file: string | null }): [string, ReactNode][] => [
   ["Type", c.type], ["Crossing", c.crossing], ["Agency", c.agency], ["Happened on", formatDayYear(c.happenedOn)], ["Filed", formatDayTime(c.filedAt)],
-  ["GD number", c.gdNumber ?? "Not given"], ["File", c.file ?? "None"],
+  ...(c.file ? [["File", c.file] as [string, ReactNode]] : []),
 ];
 
 export const Loading = () => <p role="status" className="text-muted-foreground">Loading…</p>;

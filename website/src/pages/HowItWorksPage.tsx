@@ -6,7 +6,7 @@ import { PORTAL_URL } from "@shared/lib/env";
 
 const STEPS = [
   ["Registration", "One page. You give your name, email and a password, type the code we email you, and add your CNIC. We check the CNIC with NADRA."],
-  ["Complaint", "Choose the crossing, the agency and the type, then say what happened. You can attach one file."],
+  ["Complaint", "Choose the crossing, the agency and the type, then say what happened."],
   ["Complaint ID", "You see it on screen, and we email it to you."],
   ["Reply", "Only the agency you named, at the crossing you named, gets the complaint. You can read the reply and write back in your account."],
   ["Closing", "The officer marks it resolved. It closes only when you agree."],

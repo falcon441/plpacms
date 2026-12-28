@@ -25,7 +25,7 @@ export function DateField({ name, defaultValue, max, ...trigger }: Props) {
       <input type="hidden" name={name} value={value} />
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger asChild>
-          <Button {...trigger} variant="outline" className="w-full justify-between px-3 font-normal">
+          <Button {...trigger} variant="outline" className="w-full justify-between px-3 font-normal focus-visible:outline-none">
             {toDate(value).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}
             <CalendarDays className="size-5 text-muted-foreground" aria-hidden />
           </Button>

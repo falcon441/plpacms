@@ -5,12 +5,14 @@ import torkham from "@shared/assets/torkham.jpg";
 import tunnel from "@shared/assets/tunnel.jpg";
 import queue from "@shared/assets/trucks-queue.jpg";
 import peaks from "@shared/assets/peaks.jpg";
+import highway from "@shared/assets/highway.jpg";
 import logo from "@shared/assets/plpa-logo.png";
 import { cn } from "@shared/lib/utils";
 
 /** Free photos from Unsplash (Unsplash License, no credit needed). */
 export const photos = {
   peaks: { src: peaks, alt: "Snow covered mountains at Khunjerab Pass" },
+  highway: { src: highway, alt: "The Karakoram Highway running towards snow covered mountains" },
   torkham: { src: torkham, alt: "Trucks queuing on the road above the Torkham border terminal" },
   tunnel: { src: tunnel, alt: "Loaded trucks on the road below a railway tunnel near Torkham" },
   queue: { src: queue, alt: "A line of trucks on a mountain road at Landi Kotal" },

@@ -39,7 +39,7 @@ const late = (days: number, opened = false): Partial<Item> => ({
 
 export const firstState = (): State => ({
   signedIn: false, staffId: null, nextNo: 162,
-  user: { firstName: "Bilal", lastName: "Ahmed", email: "bilal@example.com", mobile: "0300 0000000", cnicMasked: "00000-*****00-0" },
+  user: { firstName: "Bilal", lastName: "Ahmed", email: "bilal@example.com", mobile: "03000000000", cnicMasked: "00000*****000" },
   crossings: [
     { name: "Chaman", province: "Balochistan", neighbour: "Afghanistan" }, { name: "Gabd", province: "Balochistan", neighbour: "Iran" },
     { name: "Sost", province: "Gilgit-Baltistan", neighbour: "China" }, { name: "Taftan", province: "Balochistan", neighbour: "Iran" },

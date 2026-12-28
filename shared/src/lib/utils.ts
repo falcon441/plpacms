@@ -16,8 +16,6 @@ export const formatDay = (iso: string) => day.format(new Date(iso));
 export const formatDayTime = (iso: string) =>
   `${day.format(new Date(iso))}, ${time.format(new Date(iso)).toLowerCase()}`;
 
-/** 1234512345671 -> 12345-1234567-1 */
-export const formatCnic = (value: string) => {
-  const d = value.replace(/\D/g, "").slice(0, 13);
-  return d.slice(0, 5) + (d.length > 5 ? "-" + d.slice(5, 12) : "") + (d.length > 12 ? "-" + d.slice(12) : "");
-};
+/** Numbers only. A pasted +92 or 92 in front of a mobile number becomes 0. */
+export const mobileDigits = (value: string) => value.trim().replace(/^\+?92/, "0").replace(/\D/g, "").slice(0, 11);
+export const cnicDigits = (value: string) => value.replace(/\D/g, "").slice(0, 13);

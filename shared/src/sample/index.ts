@@ -1,15 +1,29 @@
 import { COMPLAINT_TYPES, type ActivityKind, type Complaint, type Staff, type StaffComplaint } from "@shared/lib/types";
+import { countWords, MAX_WORDS } from "../lib/words";
 import { DEFAULT_ROLES, PERMISSIONS, type Permission, type Role } from "@shared/lib/permissions";
 import { DAY, firstActivity, firstState, item, SAMPLE_CODE, type Item, type State } from "./data";
 
 /**
  * Answers the screens' questions from sample data, inside the browser.
- * Nothing is sent anywhere. Changes last until the tab is closed. Passwords, CNIC numbers and photos are never kept.
+ * Nothing leaves this computer. In development the three apps share one data file (see shared/sample-store.ts). Passwords, CNIC numbers and photos are never kept.
  * When the backend is ready, set VITE_API_URL and this folder is no longer used (see shared/src/lib/api.ts).
  */
 const KEY = "border-complaints-sample";
 let state: State = (() => { try { return JSON.parse(sessionStorage.getItem(KEY)!) ?? firstState(); } catch { return firstState(); } })();
 const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(state)); } catch { /* storage is off: it lasts until reload */ } };
+
+/** Takes what the other apps have written. Who is logged in stays with this tab. */
+async function pull() {
+  try {
+    const shared = (await (await fetch("/__sample")).json()) as State | null;
+    if (shared) state = { ...shared, signedIn: state.signedIn, staffId: state.staffId };
+  } catch { /* no dev server: this tab keeps its own data */ }
+}
+async function push() {
+  try {
+    await fetch("/__sample", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...state, signedIn: false, staffId: null }) });
+  } catch { /* as above */ }
+}
 
 export class SampleError extends Error {
   constructor(message: string, public status = 400, public field?: string) { super(message); }
@@ -103,11 +117,13 @@ const routes: Record<string, Handler> = {
   "POST /register/send-code": (b) => { need(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(text(b.email)), "Write a full email address.", "email"); return { testCode: SAMPLE_CODE }; },
   "POST /register/verify-code": (b) => { need(text(b.code) === SAMPLE_CODE, "That code is not right. Check the email and try again.", "code"); return { emailToken: text(b.email) }; },
   "POST /register": (b) => {
-    need(/^(\+92|0)3\d{2}[\s-]?\d{7}$/.test(text(b.mobile)), "Write a mobile number like 0300 1234567.", "mobile");
+    need(/^03\d{9}$/.test(text(b.mobile)), "Write the 11 digit mobile number, like 03001234567.", "mobile");
     const d = text(b.cnic).replace(/\D/g, "");
     need(d.length === 13, "A CNIC has 13 digits.", "cnic");
     need(b.captcha, "Tick the box to show you are not a robot.", "captcha");
-    state.user = { firstName: text(b.firstName), lastName: text(b.lastName), email: text(b.emailToken), mobile: text(b.mobile), cnicMasked: `${d.slice(0, 5)}-*****${d.slice(10, 12)}-${d.slice(12)}` };
+    // A new person on this sample does not inherit the last one's complaints.
+    state.items.forEach((c) => (c.mine = false));
+    state.user = { firstName: text(b.firstName), lastName: text(b.lastName), email: text(b.emailToken), mobile: text(b.mobile), cnicMasked: `${d.slice(0, 5)}*****${d.slice(10)}` };
     state.signedIn = true;
     return state.user;
   },
@@ -130,6 +146,7 @@ const routes: Record<string, Handler> = {
     const agency = agencies().find((a) => a === b.agency), type = COMPLAINT_TYPES.find((t) => t === b.type);
     need(text(b.crossing), "Choose a crossing.", "crossing"); need(agency, "Choose an agency.", "agency"); need(type, "Choose a type.", "type");
     need(text(b.text).length >= 10, "Say a little more about what happened.", "text");
+    need(countWords(text(b.text)) <= MAX_WORDS, `Keep it to ${MAX_WORDS} words.`, "text");
     need(b.captcha, "Tick the box to show you are not a robot.", "captcha");
     state.nextNo += 1;
     const c = item(String(state.nextNo).padStart(4, "0"), `${u.firstName} ${u.lastName}`, text(b.crossing), agency, type, text(b.text), 0, "Pending", {
@@ -281,14 +298,24 @@ const routes: Record<string, Handler> = {
   },
 };
 
-export async function sampleApi(path: string, method: string, body: Body): Promise<unknown> {
+/** One request at a time, so two of them never overwrite each other's changes. */
+let queue: Promise<unknown> = Promise.resolve();
+export function sampleApi(path: string, method: string, body: Body): Promise<unknown> {
+  const next = queue.then(() => answer(path, method, body));
+  queue = next.catch(() => {});
+  return next;
+}
+
+async function answer(path: string, method: string, body: Body): Promise<unknown> {
   await new Promise((r) => setTimeout(r, method === "GET" ? 40 : 250));
   for (const [route, handler] of Object.entries(routes)) {
     const [verb, pattern] = route.split(" ");
     const m = verb === method && new RegExp("^" + pattern.replace(":id", "([^/]+)") + "$").exec(path);
     if (!m) continue;
+    await pull();
     const out = handler(body, m[1] ? decodeURIComponent(m[1]) : "");
     save();
+    if (method !== "GET") await push();
     return structuredClone(out);
   }
   throw new SampleError("Not found.", 404);
