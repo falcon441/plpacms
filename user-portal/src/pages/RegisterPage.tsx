@@ -75,8 +75,8 @@ export function RegisterPage() {
           <FormError>{of("cnicPhotos")}</FormError>
         </div>
         <div><Captcha key={tries} onChange={setCaptcha} /><FormError>{of("captcha")}</FormError></div>
-        {/* Also here: the box it belongs to may be far up the page. */}
-        {error && <FormError>{error.message}</FormError>}
+        {/* Also here when its box is far up the page. The file and robot check messages are already in view. */}
+        {error && error.field !== "cnicPhotos" && error.field !== "captcha" && <FormError>{error.message}</FormError>}
         <Button type="submit" size="lg" disabled={busy}>{busy ? "Checking…" : "Register"}</Button>
       </form>
     </FlowLayout>
