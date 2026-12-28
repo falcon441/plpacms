@@ -34,7 +34,7 @@ Other commands: `npm run build` (makes a `dist` folder in each app) and `npm run
 | Admin 1 | kamran@example.gov.pk |
 | Admin 2 | sana@example.gov.pk |
 | Manager | md@example.gov.pk |
-| Deputy | ayesha@example.gov.pk, tariq@example.gov.pk |
+| Dadmin | ayesha@example.gov.pk, tariq@example.gov.pk |
 | Admin | admin@example.gov.pk |
 
 Changes last until the browser tab is closed. The portal and the admin panel do not see each other's changes, because there is no backend between them.
