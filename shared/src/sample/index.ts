@@ -129,10 +129,9 @@ const routes: Record<string, Handler> = {
   },
   "POST /login": (b) => { need(text(b.email) && b.password, "Email or password is not right.", undefined, 401); state.signedIn = true; return state.user; },
   "POST /logout": () => { state.signedIn = false; return {}; },
-  /** Open to anyone who types the number, so it gives the status only, never what was written. */
+  /** Open to anyone who types the email address, so it gives the status only, never what was written. */
   "POST /track": (b) => {
-    const digits = (v: string) => v.replace(/\D/g, "").replace(/^92/, "0");
-    const found = digits(text(b.phone)) === digits(state.user.mobile) ? state.items.filter((c) => c.mine) : [];
+    const found = text(b.email).toLowerCase() === state.user.email.toLowerCase() ? state.items.filter((c) => c.mine) : [];
     return found.map(userView).reverse().map(({ id, type, agency, crossing, filedAt, status }) => ({ id, type, agency, crossing, filedAt, status }));
   },
   "GET /me": user,

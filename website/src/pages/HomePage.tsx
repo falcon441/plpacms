@@ -6,7 +6,7 @@ import { Button } from "@shared/components/ui/button";
 import { Input } from "@shared/components/ui/input";
 import { DataTable } from "@shared/components/ui/table";
 import { PORTAL_URL } from "@shared/lib/env";
-import { usePhoneLookup } from "@shared/lib/phone";
+import { useEmailLookup } from "@shared/lib/email-lookup";
 import type { ComplaintType } from "@shared/lib/types";
 
 const PROOF: [ComplaintType, string, string][] = [
@@ -26,23 +26,23 @@ const AFTER = [
 
 const START = PORTAL_URL + "/start";
 
-/** "Already filed a complaint?": takes an 11 digit mobile number and says below the box what is wrong with it. */
+/** "Already filed a complaint?": takes the registered email and says below the box what is wrong with it. */
 function FindTickets() {
-  const { phone, problem, type, submit } = usePhoneLookup();
+  const { email, problem, type, submit } = useEmailLookup();
 
   return (
     <form onSubmit={submit} noValidate className="grid items-center gap-4 rounded-md border border-t-4 border-border border-t-stone bg-background px-4 py-6 shadow-[0_10px_28px_#22272a1f] md:grid-cols-2 md:gap-10 md:px-[26px]">
       <div>
         <h2 className="text-[24px]">Already filed a complaint?</h2>
-        <p className="mt-1 text-muted-foreground">Type your phone number to see how your complaint is going.</p>
+        <p className="mt-1 text-muted-foreground">Type your email address to see how your complaint is going.</p>
       </div>
-      <Field label="Your phone number" error={problem}>{(a) => (<>
+      <Field label="Your email address" error={problem}>{(a) => (<>
         <div className="flex flex-wrap gap-3">
-          <Input {...a} name="phone" type="tel" inputMode="numeric" autoComplete="tel" placeholder="03xx xxxxxxx" value={phone} onChange={(e) => type(e.target.value)}
-            className="min-w-[200px] flex-1 placeholder:tracking-[0.15em] focus-visible:outline-none aria-invalid:border-input" />
+          <Input {...a} name="email" type="email" autoComplete="email" placeholder="name@example.com" value={email} onChange={(e) => type(e.target.value)}
+            className="min-w-[200px] flex-1 focus-visible:outline-none aria-invalid:border-input" />
           <Button type="submit">Find my tickets</Button>
         </div>
-        {!problem && <p className="text-sm text-muted-foreground">The mobile number you registered with, like 03001234567.</p>}
+        {!problem && <p className="text-sm text-muted-foreground">The email address you registered with.</p>}
       </>)}</Field>
     </form>
   );
@@ -52,7 +52,7 @@ export function HomePage() {
   return (
     <main>
       <PhotoHeading photo="torkham">
-        <h1 className="max-w-[17em]">Complain about FIA, Customs, ANF or NLC at a border crossing</h1>
+        <h1 className="max-w-[17em]">File a complaint about land port services</h1>
         <p className="mt-3 max-w-[52em] text-[18px] md:text-[20px]">Your complaint goes to the officer responsible at that crossing. You can follow it from your own account.</p>
       </PhotoHeading>
 

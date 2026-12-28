@@ -61,7 +61,7 @@ export function SiteFooter() {
       <div className="shell relative grid grid-cols-2 gap-x-8 gap-y-4 py-5 lg:content-center lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)_240px]">
         <div className="col-span-2 grid content-start justify-items-start gap-2.5 lg:col-span-1">
           <div className="flex items-center gap-3"><Logo className="size-13" /><strong className="text-[22px] leading-tight text-primary">Pakistan Land Port Authority</strong></div>
-          <p className="max-w-[34em] text-[15px] text-muted-foreground">Facilitating trade and transit. File and follow your complaints about services at Pakistan’s border crossings.</p>
+          <p className="max-w-[34em] text-[15px] text-muted-foreground">Facilitating trade and transit. File and follow your complaints about land port services.</p>
           <p className="text-[15px] text-muted-foreground">Email: add address<br />Helpline: add number</p>
         </div>
         <nav aria-label="Quick links"><h3 className={h}>Quick links</h3><a className={footLink} href={links.how}>How it works</a><a className={footLink} href={links.help}>Help</a></nav>
@@ -72,9 +72,6 @@ export function SiteFooter() {
       <div className="relative bg-primary text-primary-foreground">
         <div className="shell flex flex-wrap items-center justify-between gap-4 py-3">
           <p className="text-[15px] text-white/85">Copyright {new Date().getFullYear()} © Pakistan Land Port Authority. All rights reserved.</p>
-          <ul aria-label="Agencies" className="flex flex-wrap gap-2">
-            {["FIA", "Customs", "ANF", "NLC"].map((a) => <li key={a} className="rounded-sm border border-stone px-2.5 py-1 text-xs font-bold">{a}</li>)}
-          </ul>
         </div>
       </div>
     </footer>

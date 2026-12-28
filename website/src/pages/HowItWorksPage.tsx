@@ -5,7 +5,7 @@ import { DataTable } from "@shared/components/ui/table";
 import { PORTAL_URL } from "@shared/lib/env";
 
 const STEPS = [
-  ["Registration", "One page. You give your name, email and a password, type the code we email you, and add your CNIC. We check the CNIC with NADRA."],
+  ["Registration", "One page. You give your name, email and a password, type the code we email you, and add your CNIC. We check the CNIC against national identity records."],
   ["Complaint", "Choose the crossing, the agency and the type, then say what happened."],
   ["Complaint ID", "You see it on screen, and we email it to you."],
   ["Reply", "Only the agency you named, at the crossing you named, gets the complaint. You can read the reply and write back in your account."],
@@ -20,11 +20,11 @@ const CROSSINGS = [
   ["Sost", "Gilgit-Baltistan", "China"],
 ];
 
-const AGENCIES = [
-  ["FIA", "Immigration and passport checks."],
-  ["Customs", "Goods, duty and held items."],
-  ["ANF", "Checks for narcotics."],
-  ["NLC", "Cargo handling and terminal services."],
+const SUBJECTS = [
+  ["Immigration", "Passport and travel document checks."],
+  ["Goods and duty", "Clearance, charges and held items."],
+  ["Security checks", "Searches and checks for banned items."],
+  ["Terminal services", "Cargo handling, queues and facilities."],
 ];
 
 export function HowItWorksPage() {
@@ -46,8 +46,8 @@ export function HowItWorksPage() {
           <DataTable plain columns={["Crossing", "Province", "Border with"]} rows={CROSSINGS.map(([name, province, neighbour]) => ({ key: name!, cells: [<strong key="n">{name}</strong>, province, neighbour] }))} />
         </div>
         <div className="grid content-start gap-4">
-          <h2>Who handles what</h2>
-          <DataTable plain columns={["Agency", "What they look after"]} rows={AGENCIES.map(([name, does]) => ({ key: name!, cells: [<strong key="n">{name}</strong>, does] }))} />
+          <h2>What you can complain about</h2>
+          <DataTable plain columns={["Subject", "What it covers"]} rows={SUBJECTS.map(([name, does]) => ({ key: name!, cells: [<strong key="n">{name}</strong>, does] }))} />
         </div>
       </section>
     </main>

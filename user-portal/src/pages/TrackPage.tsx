@@ -14,23 +14,23 @@ type Ticket = Pick<Complaint, "id" | "type" | "agency" | "crossing" | "filedAt" 
 
 /** Reached from "Find my tickets" on the website. No login, so it shows the status only. */
 export function TrackPage() {
-  const phone = decodeURIComponent(useLocation().hash.slice(1));
+  const email = decodeURIComponent(useLocation().hash.slice(1));
   const [tickets, setTickets] = useState<Ticket[]>();
   const [failed, setFailed] = useState("");
   const [tries, setTries] = useState(0);
   useEffect(() => {
     setTickets(undefined); setFailed("");
-    api<Ticket[]>("/track", { phone }).then(setTickets, (e: Error) => setFailed(e.message));
-  }, [phone, tries]);
+    api<Ticket[]>("/track", { email }).then(setTickets, (e: Error) => setFailed(e.message));
+  }, [email, tries]);
 
   return (
     <>
       <SiteHeader />
       <main className="shell grid flex-1 content-start gap-5 py-8">
-        <PageTitle title="Your complaints" sub={phone ? `For ${phone}` : undefined} />
+        <PageTitle title="Your complaints" sub={email ? `For ${email}` : undefined} />
         {failed ? <LoadError message={failed} retry={() => setTries(tries + 1)} /> : !tickets ? <Loading /> : (
           <Card>
-            <DataTable columns={["Complaint ID", "About", "Where", "Filed", "Status"]} empty="We found no complaint for this number." rows={tickets.map((t) => ({
+            <DataTable columns={["Complaint ID", "About", "Where", "Filed", "Status"]} empty="We found no complaint for this email address." rows={tickets.map((t) => ({
               key: t.id,
               cells: [t.id, t.type, `${t.agency}, ${t.crossing}`, formatDayTime(t.filedAt), <StatusTag key="s" status={t.status} forUser />],
             }))} />

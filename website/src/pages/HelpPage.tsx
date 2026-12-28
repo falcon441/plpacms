@@ -3,7 +3,7 @@ const ANSWERS = [
   ["How long does it take to file?", "About ten minutes."],
   ["Can I file two complaints at the same time?", "No. You can file a new one after the open one is closed."],
   ["The email code did not come", "Look in your spam folder. If it is not there, ask for a new one. A code stops working after 10 minutes."],
-  ["My CNIC was not confirmed", "The number and the name have to match your card exactly. Check the spelling, then try again. If it still fails, the record may need to be corrected at a NADRA office."],
+  ["My CNIC was not confirmed", "The number and the name have to match your card exactly. Check the spelling, then try again. If it still fails, the record may need to be corrected at an identity card registration office."],
   ["I lost my complaint ID", "Log in with your email and password. The ID is next to your complaint."],
   ["Nobody has replied yet", "You do not need to file again. If there is no reply in 3 days, the complaint moves up to the Managing Director’s office by itself, and we email you."],
   ["I want to complain about one particular officer", "Say so in the form. That complaint goes to the Managing Director’s office, not to the officer."],
