@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { Captcha, Field, FilePicker, FormError, TwoColumns } from "@shared/components/form";
 import { Button } from "@shared/components/ui/button";
 import { Input } from "@shared/components/ui/input";
-import { api, ApiError, REAL_REGISTRATION, useAction } from "@shared/lib/api";
+import { api, ApiError, REAL_REGISTRATION, startSampleSession, useAction } from "@shared/lib/api";
 import type { User } from "@shared/lib/types";
 import { cnicDigits, mobileDigits } from "@shared/lib/utils";
 import { EmailCheck } from "@/components/EmailCheck";
@@ -19,7 +19,6 @@ export function RegisterPage() {
   const [emailToken, setEmailToken] = useState("");
   const [captcha, setCaptcha] = useState("");
   const [tries, setTries] = useState(0);
-  const [done, setDone] = useState<"approved" | "review">();
   const [front, setFront] = useState<File | null>(null);
   const [back, setBack] = useState<File | null>(null);
   const { busy, error, run, setError } = useAction();
@@ -36,7 +35,7 @@ export function RegisterPage() {
       if (!REAL_REGISTRATION) {
         // Sample data only needs the file names.
         const user = await api<User>("/register", { ...values, cnicFront: front.name, cnicBack: back.name });
-        navigate("/complaints/new", { replace: true, state: { justRegistered: true } });
+        navigate("/complaints/new", { replace: true, state: { justRegistered: "approved" } });
         setUser(user);
         return;
       }
@@ -45,21 +44,14 @@ export function RegisterPage() {
       form.set("cnicFront", front);
       form.set("cnicBack", back);
       const user = await api<User & { status: "approved" | "review" }>("/register", form);
-      setDone(user.status);
+      await startSampleSession({ firstName: user.firstName, lastName: user.lastName, email: user.email, mobile: user.mobile, cnic });
+      navigate("/complaints/new", { replace: true, state: { justRegistered: user.status } });
+      setUser(user);
     }).then((ok) => {
       // A captcha token works once, so every failed try needs a new one.
       if (!ok) { setCaptcha(""); setTries((n) => n + 1); }
     });
   };
-
-  if (done) return (
-    <FlowLayout photo="torkham" note={<><h3>What happens next</h3><p>Filing a complaint from this account opens soon.</p></>}>
-      <div role="status" className="grid gap-3">
-        <h1 className="text-[34px]">You are registered</h1>
-        <p>{done === "approved" ? "Your CNIC details matched the files you sent." : "A person will check your CNIC files. Your account is waiting for that review."}</p>
-      </div>
-    </FlowLayout>
-  );
 
   return (
     <FlowLayout photo="torkham" note={<><h3>Keep these with you</h3><p>Your CNIC, your phone, and an email you can open now.</p></>}>

@@ -76,3 +76,7 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+@keyframes toast-in { from { transform: translateX(110%); opacity: 0; } }
+.toast-in { animation: toast-in 0.35s ease-out; }
+@media (prefers-reduced-motion: reduce) { .toast-in { animation: none; } }

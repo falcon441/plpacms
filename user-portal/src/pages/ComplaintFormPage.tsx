@@ -6,9 +6,10 @@ import { Button } from "@shared/components/ui/button";
 import { DateField } from "@shared/components/date-field";
 import { SelectField } from "@shared/components/select-field";
 import { Textarea } from "@shared/components/ui/textarea";
-import { api, useAction, useQuery } from "@shared/lib/api";
+import { api, SAMPLE_COMPLAINTS, useAction, useQuery } from "@shared/lib/api";
 import { COMPLAINT_TYPES, type Complaint } from "@shared/lib/types";
 import { countWords, limitWords, MAX_WORDS } from "@shared/lib/words";
+import { Toast } from "@/components/Toast";
 import { FlowLayout } from "@/layouts/FlowLayout";
 import { clearDraft, readDraft } from "@/lib/draft";
 
@@ -38,7 +39,8 @@ export function ComplaintFormPage() {
   return (
     <FlowLayout photo="highway" step={1} note={<><h3>Who reads this</h3><p>The officer for that agency at that crossing.</p></>}>
       <form onSubmit={submit} className="grid gap-5">
-        {state?.justRegistered && <Notice>Your CNIC is confirmed. You are registered.</Notice>}
+        {state?.justRegistered && <Toast title="You are registered" body={state.justRegistered === "review" ? "A person will check your CNIC files." : "Your CNIC details matched the files you sent."} />}
+        {SAMPLE_COMPLAINTS && <Notice>Test version: complaints are not sent to anyone or saved yet.</Notice>}
         <h2>Your complaint</h2>
         <TwoColumns>
           <Field label="Crossing" error={of("crossing") ?? crossings.error?.message}>{(a) => <SelectField {...a} name="crossing" options={crossings.data ?? []} empty="Choose" required />}</Field>

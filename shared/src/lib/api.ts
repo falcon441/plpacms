@@ -11,6 +11,12 @@ const API_URL: string = import.meta.env.VITE_API_URL ?? "";
 /** Registration has its own address while the rest of the backend is not built yet. */
 const REGISTER_URL: string = import.meta.env.VITE_REGISTER_API_URL ?? API_URL;
 export const REAL_REGISTRATION = REGISTER_URL !== "";
+/** Registration is real, but everything after it still runs on sample data. */
+export const SAMPLE_COMPLAINTS = REAL_REGISTRATION && !API_URL;
+
+/** Signs the newly registered person in to the sample screens. Nothing secret is passed or kept. */
+export const startSampleSession = (details: { firstName: string; lastName: string; email: string; mobile: string; cnic: string }) =>
+  sampleApi("/register", "POST", { ...details, emailToken: details.email, captcha: "registered" });
 
 /**
  * Every question the screens ask goes through here.
