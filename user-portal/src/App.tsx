@@ -4,6 +4,7 @@ import { NotFound } from "@shared/components/ErrorPage";
 import { TEST_MODE } from "@shared/lib/env";
 import { PortalLayout } from "@/layouts/PortalLayout";
 import { saveDraft } from "@/lib/draft";
+import { COMPLAINT_TYPES } from "@shared/lib/types";
 import { RequireUser, useSession, SessionProvider } from "@/lib/session";
 import { ComplaintDetailPage } from "@/pages/ComplaintDetailPage";
 import { ComplaintFormPage } from "@/pages/ComplaintFormPage";
@@ -20,9 +21,17 @@ import { TrackPage } from "@/pages/TrackPage";
 function Start() {
   const { user, loading } = useSession();
   const [params] = useSearchParams();
+  // The website sends at most one thing here: a complaint type from the list. Anything else was typed in.
+  const keys = [...params.keys()];
+  if (keys.length > 1 || keys.some((k) => k !== "type" || !(COMPLAINT_TYPES as readonly string[]).includes(params.get(k)!))) return <NotFound />;
   if (loading) return null;
   saveDraft(params);
   return <Navigate to={user ? "/complaints/new" : "/register"} replace />;
+}
+
+/** Registration takes nothing in its address, so an address with extras is not a page. */
+function Register() {
+  return useLocation().search ? <NotFound /> : <RegisterPage />;
 }
 
 export function App() {
@@ -34,7 +43,7 @@ export function App() {
         <Routes>
           <Route path="/start" element={<Start />} />
           <Route path="/track" element={<TrackPage />} />
-          <Route path="/register" element={<RegisterPage />} />
+          <Route path="/register" element={<Register />} />
           <Route path="/login" element={<LoginPage />} />
           <Route element={<RequireUser to="/register" />}>
             <Route path="/complaints/new" element={<ComplaintFormPage />} />
