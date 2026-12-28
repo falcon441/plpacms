@@ -1,0 +1,21 @@
+[Unit]
+Description=PLPA new CMS - Django API
+After=network.target postgresql.service
+
+[Service]
+User=plpa_newcms
+Group=www-data
+WorkingDirectory=/opt/plpa-newcms/backend
+RuntimeDirectory=plpa-newcms
+UMask=0007
+ExecStart=/opt/plpa-newcms/venv/bin/gunicorn config.wsgi:application --bind unix:/run/plpa-newcms/api.sock --workers 2 --timeout 90
+Restart=on-failure
+MemoryMax=700M
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/opt/plpa-newcms/backend/private_uploads
+
+[Install]
+WantedBy=multi-user.target

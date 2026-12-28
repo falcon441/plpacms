@@ -1,4 +1,4 @@
-import { useId, useState, type ReactNode } from "react";
+import { useId, useState, type ReactNode, useEffect, useRef } from "react";
 import { Checkbox } from "@shared/components/ui/checkbox";
 import { Label } from "@shared/components/ui/label";
 import { cn } from "@shared/lib/utils";
@@ -27,11 +27,54 @@ export const TwoColumns = ({ children, className }: { children: ReactNode; class
   <div className={cn("grid gap-5 md:grid-cols-2", className)}>{children}</div>
 );
 
-/**
- * Stand-in for the real check. Replace the inside with Cloudflare Turnstile and
- * pass its token up; the backend must verify the token with Cloudflare.
- */
-export function Captcha({ onChange }: { onChange: (token: string) => void }) {
+const SITE_KEY: string = import.meta.env.VITE_TURNSTILE_SITE_KEY ?? "";
+const TURNSTILE_SRC = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+type Turnstile = { render: (el: HTMLElement, options: object) => string; remove: (id: string) => void };
+const turnstile = () => (window as unknown as { turnstile?: Turnstile }).turnstile;
+
+/** Cloudflare Turnstile. The token goes up; the backend must verify it with Cloudflare. */
+function TurnstileBox({ onChange }: { onChange: (token: string) => void }) {
+  const box = useRef<HTMLDivElement>(null);
+  const send = useRef(onChange);
+  send.current = onChange;
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    let widget: string | undefined, gone = false;
+    const draw = () => {
+      if (gone || widget || !box.current || !turnstile()) return;
+      widget = turnstile()!.render(box.current, {
+        sitekey: SITE_KEY,
+        callback: (token: string) => send.current(token),
+        "expired-callback": () => send.current(""),
+        "error-callback": () => send.current(""),
+      });
+    };
+    let script = document.querySelector<HTMLScriptElement>(`script[src="${TURNSTILE_SRC}"]`);
+    if (!script) {
+      script = Object.assign(document.createElement("script"), { src: TURNSTILE_SRC, async: true });
+      document.head.append(script);
+    }
+    const fail = () => { script.remove(); setFailed(true); };
+    script.addEventListener("load", draw);
+    script.addEventListener("error", fail);
+    draw();
+    return () => {
+      gone = true;
+      script.removeEventListener("load", draw);
+      script.removeEventListener("error", fail);
+      if (widget) turnstile()?.remove(widget);
+      send.current("");
+    };
+  }, []);
+  return failed ? <FormError>The robot check did not load. Check your connection and reload the page.</FormError> : <div ref={box} className="min-h-[65px]" />;
+}
+
+/** A plain tick box stands in while no Turnstile site key is set. To reset either one, give it a new `key`. */
+export function Captcha(props: { onChange: (token: string) => void }) {
+  return SITE_KEY ? <TurnstileBox {...props} /> : <TickBox {...props} />;
+}
+
+function TickBox({ onChange }: { onChange: (token: string) => void }) {
   const id = useId();
   return (
     <div className="flex min-h-11 items-center gap-3">
@@ -44,8 +87,8 @@ export function Captcha({ onChange }: { onChange: (token: string) => void }) {
 const MAX_MB = 5;
 
 /** One photo or document. Checked here for the person's sake, and again on the server. */
-export function FilePicker({ label, accept = "image/*", button = "Choose photo", none = "No photo yet", onPick, error }: {
-  label: string; accept?: string; button?: string; none?: string; error?: string; onPick: (file: File | null) => void;
+export function FilePicker({ label, accept = "image/*", button = "Choose photo", none = "No photo yet", maxMb = MAX_MB, onPick, error }: {
+  label: string; accept?: string; button?: string; none?: string; maxMb?: number; error?: string; onPick: (file: File | null) => void;
 }) {
   const [name, setName] = useState("");
   const [problem, setProblem] = useState("");
@@ -57,7 +100,7 @@ export function FilePicker({ label, accept = "image/*", button = "Choose photo",
             {...a} type="file" accept={accept} className="sr-only"
             onChange={(e) => {
               const f = e.target.files?.[0] ?? null;
-              const bad = f && f.size > MAX_MB * 1024 * 1024 ? `Choose a file under ${MAX_MB} MB.` : "";
+              const bad = f && f.size > maxMb * 1024 * 1024 ? `Choose a file under ${maxMb} MB.` : "";
               setProblem(bad);
               setName(f && !bad ? f.name : "");
               onPick(bad ? null : f);

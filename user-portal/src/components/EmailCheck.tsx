@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Field } from "@shared/components/form";
 import { Button } from "@shared/components/ui/button";
 import { Input } from "@shared/components/ui/input";
@@ -12,6 +12,9 @@ export function EmailCheck({ firstName, error, onVerified }: { firstName: string
   const [code, setCode] = useState("");
   const [testCode, setTestCode] = useState("");
   const { busy, error: problem, run, setError } = useAction();
+
+  // A new message from the form below replaces the old one about the code, so it can be seen.
+  useEffect(() => { if (error) setError(null); }, [error]);
 
   const send = () => run(async () => {
     const r = await api<{ testCode?: string }>("/register/send-code", { email, firstName });

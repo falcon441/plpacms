@@ -1,6 +1,6 @@
 # Border Complaints: front end
 
-Screens only. There is no backend and no database here. The screens run on made-up sample data inside the browser.
+The screens, plus a Django backend for registration (see `backend/README.md`). Everything else still runs on made-up sample data inside the browser.
 
 ## Folders
 

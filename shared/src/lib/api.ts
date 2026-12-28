@@ -8,13 +8,17 @@ export class ApiError extends Error {
 }
 
 const API_URL: string = import.meta.env.VITE_API_URL ?? "";
+/** Registration has its own address while the rest of the backend is not built yet. */
+const REGISTER_URL: string = import.meta.env.VITE_REGISTER_API_URL ?? API_URL;
+export const REAL_REGISTRATION = REGISTER_URL !== "";
 
 /**
  * Every question the screens ask goes through here.
  * No VITE_API_URL: sample data in the browser. With it: the real backend, using HttpOnly cookie sessions.
  */
 export async function api<T = unknown>(path: string, body?: unknown, method = body === undefined ? "GET" : "POST"): Promise<T> {
-  if (!API_URL) {
+  const base = path === "/register" || path.startsWith("/register/") ? REGISTER_URL : API_URL;
+  if (!base) {
     try {
       return (await sampleApi(path, method, (body ?? {}) as Record<string, unknown>)) as T;
     } catch (e) {
@@ -23,11 +27,13 @@ export async function api<T = unknown>(path: string, body?: unknown, method = bo
   }
   let res: Response;
   try {
-    res = await fetch(API_URL + path, {
+    // A form with files sets its own content type.
+    const form = body instanceof FormData;
+    res = await fetch(base + path, {
       method,
       credentials: "include",
-      headers: body === undefined ? undefined : { "Content-Type": "application/json" },
-      body: body === undefined ? undefined : JSON.stringify(body),
+      headers: body === undefined || form ? undefined : { "Content-Type": "application/json" },
+      body: body === undefined ? undefined : form ? body : JSON.stringify(body),
     });
   } catch {
     throw new ApiError("We could not reach the server. Check your connection and try again.", 0);

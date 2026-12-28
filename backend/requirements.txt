@@ -1,0 +1,9 @@
+Django>=5.2,<5.3
+djangorestframework
+psycopg[binary]
+django-cors-headers
+python-dotenv
+pypdfium2
+pytesseract
+Pillow
+gunicorn
