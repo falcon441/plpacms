@@ -2,6 +2,7 @@
 # Runs on the server, as root. Installs or updates this app only. Safe to run again.
 set -euo pipefail
 IP="$1"
+HOST="${2:-$IP}"
 APP=/opt/plpa-newcms
 NAME=plpa_newcms
 SRC="$(cd "$(dirname "$0")/.." && pwd)"
@@ -75,6 +76,7 @@ if [ ! -f /etc/plpa-newcms/cert.pem ]; then
   chmod 600 /etc/plpa-newcms/key.pem
 fi
 
+sed -i "s/^ALLOWED_HOSTS=.*/ALLOWED_HOSTS=$IP,$HOST/" "$APP/backend/.env"
 cd "$APP/backend"
 "$APP/venv/bin/python" manage.py migrate --noinput
 "$APP/venv/bin/python" manage.py collectstatic --noinput -v0
@@ -91,6 +93,11 @@ systemctl enable -q plpa-newcms
 systemctl restart plpa-newcms
 
 cp "$SRC/deploy/nginx.conf" /etc/nginx/sites-available/plpa-newcms
+# A trusted certificate for this name, if the server already has one. It is only read, never changed.
+LIVE="/etc/letsencrypt/live/$HOST"
+if [ -f "$LIVE/fullchain.pem" ]; then
+  sed -i "s|/etc/plpa-newcms/cert.pem|$LIVE/fullchain.pem|; s|/etc/plpa-newcms/key.pem|$LIVE/privkey.pem|" /etc/nginx/sites-available/plpa-newcms
+fi
 ln -sfn /etc/nginx/sites-available/plpa-newcms /etc/nginx/sites-enabled/plpa-newcms
 if ! nginx -t; then
   rm /etc/nginx/sites-enabled/plpa-newcms

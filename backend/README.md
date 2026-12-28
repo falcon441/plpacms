@@ -31,4 +31,4 @@ Tests: `.venv\Scripts\python manage.py test apps --parallel 4`
 
 ## Server
 
-`bash deploy/deploy.sh <server-ip>` builds the screens and installs everything under `/opt/plpa-newcms`, with its own user, database and ports 8090 (website), 8091 (portal and API) and 8092 (admin panel). It needs an SSH key (`~/.ssh/plpa_cms_deploy`, or set `KEY`).
+`bash deploy/deploy.sh <server-ip> <host-name>` builds the screens and installs everything under `/opt/plpa-newcms`, with its own user, database and ports 8090 (website), 8091 (portal and API) and 8092 (admin panel). It needs an SSH key (`~/.ssh/plpa_cms_deploy`, or set `KEY`).
