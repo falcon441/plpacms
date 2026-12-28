@@ -5,6 +5,8 @@ After=network.target postgresql.service
 [Service]
 User=plpa_newcms
 Group=www-data
+# So it can read .env (root:plpa_newcms, mode 640).
+SupplementaryGroups=plpa_newcms
 WorkingDirectory=/opt/plpa-newcms/backend
 RuntimeDirectory=plpa-newcms
 UMask=0007

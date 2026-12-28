@@ -96,4 +96,8 @@ if ! nginx -t; then
   echo "Nginx refused the new file, so it was taken out again. Nothing was reloaded."; exit 1
 fi
 systemctl reload nginx   # Graceful: the other sites keep running.
-systemctl is-active plpa-newcms
+# "active" alone can be said just before a crash, so ask the API itself.
+sleep 5
+code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 15 --unix-socket /run/plpa-newcms/api.sock -H "Host: $IP" -H "X-Forwarded-Proto: https" http://localhost/admin/login/)
+[ "$code" = 200 ] || { echo "The API does not answer (HTTP $code). See: journalctl -u plpa-newcms"; exit 1; }
+echo "API answers"
